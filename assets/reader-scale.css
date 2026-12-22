@@ -1,0 +1,21 @@
+/* Keep the Golden Book stylesheet intact and scale its screen presentation. */
+@media screen {
+  @supports (zoom: 0.75) {
+    body {
+      --reader-scale: 0.75;
+      zoom: var(--reader-scale);
+    }
+
+    .sidebar {
+      height: calc(100dvh / var(--reader-scale) - var(--bar));
+    }
+  }
+}
+
+@media screen and (min-width: 1240px) {
+  @supports (zoom: 0.75) {
+    .outline {
+      max-height: calc(100dvh / var(--reader-scale) - var(--bar) - 112px);
+    }
+  }
+}

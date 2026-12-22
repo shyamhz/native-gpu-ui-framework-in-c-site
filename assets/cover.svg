@@ -1,0 +1,65 @@
+<svg viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg" class="processor" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round">
+  <defs>
+    <pattern id="cover-dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r=".85" fill="currentColor" stroke="none"/>
+    </pattern>
+    <marker id="cover-arrow" markerWidth="7" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="m1 1 5 3-5 3" stroke="context-stroke" fill="none"/>
+    </marker>
+  </defs>
+  <rect x="10" y="10" width="480" height="400" fill="url(#cover-dots)" stroke="none" opacity=".22"/>
+  <path d="M18 30h16m-8-8v16m440-8h16m-8-8v16M18 390h16m-8-8v16m440-8h16m-8-8v16" stroke="var(--trace, currentColor)"/>
+
+  <g stroke-width="1.4" fill="var(--plate)">
+    <rect x="42" y="28" width="94" height="36" rx="4"/>
+    <rect x="149" y="28" width="94" height="36" rx="4"/>
+    <rect x="257" y="28" width="94" height="36" rx="4"/>
+    <rect x="364" y="28" width="94" height="36" rx="4"/>
+    <path d="M89 64v20h322V64m-215 0v20m108-20v20" fill="none"/>
+    <rect x="82" y="101" width="336" height="96" rx="5"/>
+    <path d="M82 134h336" fill="none"/>
+    <rect x="82" y="225" width="336" height="47" rx="5"/>
+    <rect x="123" y="302" width="254" height="94" rx="5"/>
+    <path d="M123 331h254m-175 0v65" fill="none"/>
+  </g>
+
+  <g stroke-width="1.4" marker-end="url(#cover-arrow)">
+    <path d="M250 84v15"/>
+    <path d="M250 197v26"/>
+    <path d="M250 272v28"/>
+  </g>
+  <circle cx="250" cy="84" r="3.5" fill="#efb535"/>
+
+  <g fill="currentColor" stroke="none" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="16" font-weight="600">
+    <text x="89" y="52">Wayland</text>
+    <text x="196" y="52">X11</text>
+    <text x="304" y="52">Win32</text>
+    <text x="411" y="52">AppKit</text>
+    <text x="250" y="123">Shared C framework</text>
+    <text x="250" y="255">wgpu-native + WGSL</text>
+    <text x="250" y="323">Field Ledger</text>
+  </g>
+
+  <g stroke-width="1.15" fill="var(--plate)">
+    <rect x="96" y="147" width="72" height="32" rx="3"/>
+    <rect x="174" y="147" width="72" height="32" rx="3"/>
+    <rect x="252" y="147" width="72" height="32" rx="3"/>
+    <rect x="330" y="147" width="74" height="32" rx="3"/>
+  </g>
+  <g fill="currentColor" stroke="none" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="15">
+    <text x="132" y="168">Events</text>
+    <text x="210" y="168">State</text>
+    <text x="288" y="168">Layout</text>
+    <text x="367" y="168">Text</text>
+  </g>
+
+  <g stroke-width="1.2">
+    <rect x="136" y="342" width="53" height="12" rx="2" fill="#efb535"/>
+    <path d="M140 363h38m-38 8h33m-33 8h35M242 345h115m-115 8h87"/>
+    <rect x="217" y="342" width="16" height="14" rx="1"/>
+    <path d="m219 353 5-6 6 6m-13 12h16v17h-16zm25 3h98m-98 9h64"/>
+    <circle cx="137" cy="317" r="2"/>
+    <circle cx="144" cy="317" r="2"/>
+    <circle cx="151" cy="317" r="2"/>
+  </g>
+</svg>
