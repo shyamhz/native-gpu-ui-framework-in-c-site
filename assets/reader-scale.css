@@ -18,10 +18,14 @@
   display: none;
 }
 
-.toc-prerequisites {
+.toc-reading-sequence .toc-prerequisites {
   list-style: none;
-  padding: 0 0 0 12px;
-  margin: 4px 0 0 23px;
+  /* Align with the chapter badge center, leaving a gutter before the links. */
+  border-inline-start: 1px solid var(--border-strong);
+  margin: 4px 0 0;
+  margin-inline-start: 29px;
+  padding: 0;
+  padding-inline-start: 8px;
 }
 
 /* The original connector assumes each list item starts at its numbered badge.
