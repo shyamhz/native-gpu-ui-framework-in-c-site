@@ -131,9 +131,6 @@
     if (expandBtn) {
       expandBtn.addEventListener("click", function () {
         groups.forEach(function (g) { applyGroup(g, false); });
-        document.querySelectorAll(".toc-prerequisites").forEach(function (branch) {
-          branch.open = true;
-        });
         persistGroups();
       });
     }
@@ -142,9 +139,6 @@
         groups.forEach(function (g) {
           // Keep the current chapter's part open.
           applyGroup(g, !g.classList.contains("has-active"));
-        });
-        document.querySelectorAll(".toc-prerequisites").forEach(function (branch) {
-          branch.open = !!branch.querySelector("a.active");
         });
         persistGroups();
       });
@@ -175,8 +169,6 @@
       applyTocFilter();
       var g = a.closest(".toc-group");
       if (g) { applyGroup(g, false); persistGroups(); }
-      var branch = a.closest(".toc-prerequisites");
-      if (branch) branch.open = true;
       revealCurrent();
       a.focus({preventScroll:true});
     });
@@ -196,23 +188,16 @@
       var gHit = !!q && label.indexOf(q) !== -1;
       var visibleChapters = 0;
       g.querySelectorAll(".toc-items > li").forEach(function (li) {
-        var chapterHit = !q || gHit || li.firstElementChild.textContent.toLowerCase().includes(q);
+        var chapterHit = !q || gHit || li.querySelector(".toc-chapter").textContent.toLowerCase().includes(q);
         var branch = li.querySelector(".toc-prerequisites");
         var childHit = false;
         if (branch) {
-          var showAll = chapterHit || branch.querySelector("summary").textContent.toLowerCase().includes(q);
           branch.querySelectorAll("li").forEach(function (child) {
-            child.hidden = !showAll && !child.textContent.toLowerCase().includes(q);
+            child.hidden = !chapterHit && !child.textContent.toLowerCase().includes(q);
             if (!child.hidden) childHit = true;
           });
           branch.hidden = !childHit;
-          if (q) {
-            if (!("beforeFilter" in branch.dataset)) branch.dataset.beforeFilter = String(branch.open);
-            branch.open = childHit;
-          } else if ("beforeFilter" in branch.dataset) {
-            branch.open = branch.dataset.beforeFilter === "true";
-            delete branch.dataset.beforeFilter;
-          }
+          li.querySelector(".toc-sequence-label").hidden = !childHit;
         }
         li.hidden = !chapterHit && !childHit;
         if (!li.hidden) visibleChapters += 1;
@@ -411,7 +396,8 @@
     window.addEventListener("pagehide", function () {
       var chapter = document.querySelector(".toc-items a.active");
       if (chapter) storageSet(PLACE_KEY, chapter.getAttribute("href") +
-        (document.body.dataset.page === document.body.dataset.chapter && selected && scrollY > 100 ? selected.hash : ""));
+        (chapter.getAttribute("href") === document.body.dataset.page + ".html" &&
+          selected && scrollY > 100 ? selected.hash : ""));
     });
   }
   var selected;

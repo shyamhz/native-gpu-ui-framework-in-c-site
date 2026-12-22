@@ -1,45 +1,18 @@
 /* Keep the Golden Book stylesheet intact and scale its screen presentation. */
-.toc-prerequisites {
-  margin: 0 0 4px 24px;
-}
-
-.toc-prerequisites summary {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 30px;
-  padding: 0 6px;
+.toc-sequence-label {
+  margin: 12px 7px 0;
   color: var(--sidebar-fg);
-  cursor: pointer;
+  font-size: .875rem;
 }
 
-.toc-prerequisites summary::-webkit-details-marker {
+.toc-sequence-label[hidden] {
   display: none;
 }
 
-.toc-prerequisites summary .icon {
-  width: 14px;
-  height: 14px;
-  flex: none;
-}
-
-.toc-prerequisites:not([open]) summary .icon {
-  transform: rotate(-90deg);
-}
-
-.toc-prerequisites summary:hover {
-  color: var(--link);
-}
-
-.toc-prerequisites summary:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: -2px;
-}
-
-.toc-prerequisites ul {
+.toc-prerequisites {
   list-style: none;
   padding: 0 0 0 12px;
-  margin: 0;
+  margin: 4px 0 0 23px;
 }
 
 .toc-items .toc-prerequisites li::before {
@@ -49,12 +22,6 @@
 .toc-items .toc-prerequisites a {
   display: block;
   overflow-wrap: anywhere;
-}
-
-@media screen and (max-width: 860px) {
-  .toc-prerequisites summary {
-    min-height: 44px;
-  }
 }
 
 @media screen {
