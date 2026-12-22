@@ -12,6 +12,7 @@ static void on_attach(void *context)
 {
     Owner *owner = context;
     owner->first_notice_seen = owner->session_open && owner->attaching;
+    puts(owner->first_notice_seen ? "callback saw attaching" : "callback saw incomplete state");
 }
 
 static int attach_window(Notice notice, void *context, int fail)
@@ -27,9 +28,10 @@ static int run_startup(int fail)
     puts("acquire session");
 
     owner.attaching = 1;
+    puts("before attach");
     int attached = attach_window(on_attach, &owner, fail);
+    puts("after attach");
     owner.attaching = 0;
-    puts(owner.first_notice_seen ? "callback saw attaching" : "callback saw incomplete state");
     if (attached) {
         puts("acquire window");
         puts("ready");

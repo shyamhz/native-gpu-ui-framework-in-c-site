@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="230" viewBox="0 0 480 230" role="img" aria-labelledby="title">
+  <title id="title">Two translation units meet at link time</title>
+  <rect width="480" height="230" rx="12" fill="#fff8ea"/>
+  <g fill="#f6e4cb" stroke="#916349">
+    <rect x="28" y="25" width="198" height="60" rx="6"/>
+    <rect x="254" y="25" width="198" height="60" rx="6"/>
+    <rect x="135" y="155" width="210" height="50" rx="6"/>
+  </g>
+  <g fill="none" stroke="#895638" stroke-width="2">
+    <path d="M127 85v36h113v34m-5-7 5 7 5-7 M353 85v36H240"/>
+  </g>
+  <g text-anchor="middle" font-family="sans-serif" font-size="17" fill="#332119">
+    <text x="127" y="50">main.o</text><text x="127" y="71">refers to ui_app_main</text>
+    <text x="353" y="50">ui_core archive</text><text x="353" y="71">contains app.c.o</text>
+    <text x="240" y="184">ledger executable</text>
+  </g>
+  <text x="251" y="143" font-family="sans-serif" font-size="15" fill="#603e2b">Link</text>
+  <text x="240" y="224" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#603e2b">app.c.o defines ui_app_main.</text>
+</svg>

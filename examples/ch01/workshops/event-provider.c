@@ -4,6 +4,10 @@ typedef struct Provider Provider;
 
 typedef enum { IDLE, PACKET, DONE } PollResult;
 typedef enum { READY, CLOSE_REQUEST } EventKind;
+typedef enum {
+    PUMP_RUNNING, PUMP_CLOSED, PUMP_BAD_SIZE, PUMP_BAD_KIND,
+    PUMP_BAD_SEQUENCE, PUMP_EXHAUSTED
+} PumpResult;
 
 typedef struct {
     EventKind kind;
@@ -44,11 +48,19 @@ static PollResult poll_bad_fixture(Provider *provider, Event *event)
     return PACKET;
 }
 
-static int pump(Provider *provider, const EventOps *ops)
+static PollResult poll_unknown_fixture(Provider *provider, Event *event)
+{
+    *event = (Event){(EventKind)99, 0};
+    (void)provider;
+    return PACKET;
+}
+
+static PumpResult pump(Provider *provider, const EventOps *ops)
 {
     int vetoed = 0;
     int window_open = 0;
-    for (;;) {
+    PumpResult result = PUMP_RUNNING;
+    while (result == PUMP_RUNNING) {
         Event event;
         switch (ops->poll(provider, &event)) {
         case IDLE:
@@ -57,7 +69,8 @@ static int pump(Provider *provider, const EventOps *ops)
         case PACKET:
             if (event.size != 0) {
                 puts("invalid event size");
-                return 1;
+                result = PUMP_BAD_SIZE;
+                break;
             }
             switch (event.kind) {
             case READY:
@@ -67,7 +80,8 @@ static int pump(Provider *provider, const EventOps *ops)
             case CLOSE_REQUEST:
                 if (!window_open) {
                     puts("close without a window");
-                    return 1;
+                    result = PUMP_BAD_SEQUENCE;
+                    break;
                 }
                 if (!vetoed) {
                     vetoed = 1;
@@ -75,20 +89,27 @@ static int pump(Provider *provider, const EventOps *ops)
                     break;
                 }
                 puts("close accepted");
-                window_open = 0;
-                puts("release window");
-                puts("quit");
-                return 0;
+                result = PUMP_CLOSED;
+                break;
             default:
                 puts("invalid event kind");
-                return 1;
+                result = PUMP_BAD_KIND;
+                break;
             }
             break;
         case DONE:
             puts("provider ended before an accepted close");
-            return 1;
+            result = PUMP_EXHAUSTED;
+            break;
         }
     }
+    if (window_open) {
+        puts("release window");
+    }
+    if (result == PUMP_CLOSED) {
+        puts("quit");
+    }
+    return result;
 }
 
 int main(void)
@@ -96,9 +117,13 @@ int main(void)
     Provider provider = {0};
     const EventOps normal = {poll_fixture};
     const EventOps malformed = {poll_bad_fixture};
+    const EventOps unknown = {poll_unknown_fixture};
 
-    if (pump(&provider, &normal) != 0) {
+    if (pump(&provider, &normal) != PUMP_CLOSED) {
         return 1;
     }
-    return pump(&provider, &malformed) == 1 ? 0 : 1;
+    if (pump(&provider, &malformed) != PUMP_BAD_SIZE) {
+        return 1;
+    }
+    return pump(&provider, &unknown) == PUMP_BAD_KIND ? 0 : 1;
 }

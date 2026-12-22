@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="245" viewBox="0 0 480 245" role="img" aria-labelledby="title">
+  <title id="title">Cleanup after successful and failed window acquisition</title>
+  <rect width="480" height="245" rx="12" fill="#fff8ea"/>
+  <g fill="#f6e4cb" stroke="#916349">
+    <rect x="144" y="23" width="192" height="39" rx="6"/>
+    <rect x="16" y="103" width="213" height="41" rx="6"/>
+    <rect x="251" y="103" width="213" height="41" rx="6"/>
+    <rect x="16" y="180" width="213" height="46" rx="6"/>
+    <rect x="251" y="180" width="213" height="46" rx="6"/>
+  </g>
+  <g fill="none" stroke="#895638" stroke-width="2">
+    <path d="M240 62v20H122v21m-5-7 5 7 5-7 M240 82h118v21m-5-7 5 7 5-7 M122 144v36m-5-7 5 7 5-7 M358 144v36m-5-7 5 7 5-7"/>
+  </g>
+  <g text-anchor="middle" font-family="sans-serif" font-size="16" fill="#332119">
+    <text x="240" y="48">Acquire session</text>
+    <text x="122" y="128">Window acquired</text><text x="358" y="128">No window acquired</text>
+    <text x="122" y="198">Release window</text><text x="122" y="217">then release session</text>
+    <text x="358" y="208">Release session only</text>
+  </g>
+</svg>
