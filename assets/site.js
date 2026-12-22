@@ -154,8 +154,11 @@
   function revealCurrent() {
     if (!active) return;
     var toc = active.closest(".toc");
-    var offset = (active.getBoundingClientRect().top - toc.getBoundingClientRect().top) / readerScale();
-    if (offset < 0 || offset + active.offsetHeight > toc.clientHeight)
+    var rect = active.getBoundingClientRect();
+    var scale = readerScale();
+    var offset = (rect.top - toc.getBoundingClientRect().top) / scale;
+    var inset = Number.parseFloat(getComputedStyle(toc).scrollPaddingTop) || 0;
+    if (offset < inset || offset + rect.height / scale > toc.clientHeight - inset)
       toc.scrollTop += offset - toc.clientHeight / 3;
   }
 

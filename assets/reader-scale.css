@@ -4,6 +4,10 @@
   block-size: auto;
 }
 
+.toc-reading-sequence {
+  scroll-padding-block: 8px;
+}
+
 .toc-sequence-label {
   margin: 12px 7px 0;
   color: var(--sidebar-fg);
@@ -20,7 +24,9 @@
   margin: 4px 0 0 23px;
 }
 
-.toc-items .toc-prerequisites li::before {
+/* The original connector assumes each list item starts at its numbered badge.
+   Required lessons now come before that badge, so the connector crosses them. */
+.toc-reading-sequence .toc-items li:has(~ li:not([hidden]))::before {
   content: none;
 }
 
