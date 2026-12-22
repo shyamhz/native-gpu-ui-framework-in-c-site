@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480" role="img" aria-labelledby="title description">
+  <title id="title">From C source to executable</title>
+  <desc id="description">Source and header flow into preprocessing. Compilation emits an object. The linker combines the object with library material to make an executable.</desc>
+  <rect width="480" height="480" rx="12" fill="#fff8ea"/>
+  <g fill="#f6e4cb" stroke="#916349" stroke-width="1.5">
+    <rect x="44" y="26" width="164" height="44" rx="6"/>
+    <rect x="272" y="26" width="164" height="44" rx="6"/>
+    <rect x="120" y="130" width="240" height="44" rx="6"/>
+    <rect x="120" y="233" width="240" height="44" rx="6"/>
+    <rect x="72" y="337" width="336" height="44" rx="6"/>
+    <rect x="120" y="416" width="240" height="44" rx="6"/>
+  </g>
+  <g fill="none" stroke="#895638" stroke-width="2">
+    <path d="M126 70v24h114m114-24v24H240v36m-5-7 5 7 5-7"/>
+    <path d="M240 174v59m-5-7 5 7 5-7 M240 277v60m-5-7 5 7 5-7 M240 381v35m-5-7 5 7 5-7"/>
+  </g>
+  <g fill="#332119" text-anchor="middle" font-family="sans-serif" font-size="19">
+    <text x="126" y="54">main.c</text>
+    <text x="354" y="54">stdio.h</text>
+    <text x="240" y="158">Translation unit</text>
+    <text x="240" y="261">Object file</text>
+    <text x="240" y="365">Linker + library material</text>
+    <text x="240" y="444">Executable</text>
+  </g>
+  <g fill="#603e2b" font-family="sans-serif" font-size="15">
+    <text x="250" y="117">Preprocessing</text>
+    <text x="251" y="208">Compilation</text>
+  </g>
+</svg>

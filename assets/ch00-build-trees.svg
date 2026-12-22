@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="328" viewBox="0 0 480 328" role="img" aria-labelledby="title description">
+  <title id="title">One source tree, two build directories</title>
+  <desc id="description">CMake reads the same project for both runs and writes a separate cache and Ninja build file into each build directory.</desc>
+  <rect width="480" height="328" rx="12" fill="#fff8ea"/>
+  <g fill="#f6e4cb" stroke="#916349" stroke-width="1.5">
+    <rect x="102" y="23" width="276" height="59" rx="6"/>
+    <rect x="24" y="158" width="200" height="145" rx="6"/>
+    <rect x="256" y="158" width="200" height="145" rx="6"/>
+  </g>
+  <g fill="none" stroke="#895638" stroke-width="2">
+    <path d="M240 82v40H124v36m-5-7 5 7 5-7 M240 122h116v36m-5-7 5 7 5-7"/>
+  </g>
+  <g fill="#332119" text-anchor="middle" font-family="sans-serif">
+    <text x="240" y="48" font-size="20">Source directory</text>
+    <text x="240" y="69" font-size="15">CMakeLists.txt + examples/main.c</text>
+    <text x="124" y="189" font-size="20">build-a</text>
+    <text x="356" y="189" font-size="20">build-b</text>
+    <text x="124" y="219" font-size="16">CMakeCache.txt</text>
+    <text x="356" y="219" font-size="16">CMakeCache.txt</text>
+    <text x="124" y="248" font-size="16">build.ninja</text>
+    <text x="356" y="248" font-size="16">build.ninja</text>
+    <text x="124" y="281" font-size="15">build-a/ledger (after build)</text>
+    <text x="356" y="281" font-size="15">build-b/ledger (after build)</text>
+  </g>
+</svg>

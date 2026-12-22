@@ -1,4 +1,9 @@
 /* Keep the Golden Book stylesheet intact and scale its screen presentation. */
+.article img[src$=".svg"] {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
 .toc-sequence-label {
   margin: 12px 7px 0;
   color: var(--sidebar-fg);
