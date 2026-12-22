@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The portable event contract — Build a Native GPU UI Framework in C</title><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/reader-scale.css">
+<script>(() => {const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+let theme; try { theme = localStorage.getItem("field-ledger-theme"); } catch {}
+document.documentElement.dataset.theme = theme === "light" || theme === "dark" ? theme : system;})();</script>
+<script src="assets/site.js" defer></script></head>
+<body data-page="ch01" data-chapter="ch01">
+<a class="skip" href="#reading">Skip to content</a>
+<header class="topbar" id="top">
+<button type="button" id="sidebar-toggle" aria-controls="sidebar" aria-expanded="true" aria-label="Toggle contents sidebar" title="Toggle contents"><svg class="icon panel" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM9 4v16"/></svg></button>
+<a class="brand" href="index.html" aria-label="Build a Native GPU UI Framework in C home"><svg class="icon mark" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5M12 12v10"/></svg><span>Field Ledger</span></a>
+<nav class="quick" aria-label="Book shortcuts"><a href="index.html#curriculum">Curriculum</a><a href="lookup.html">Reference</a></nav>
+<div class="searchbox"><svg class="icon search" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6"/></svg><input id="site-search" type="search" name="query" aria-label="Search the book" aria-controls="search-results" autocomplete="off" placeholder="Search the book…">
+<kbd class="search-hint" aria-hidden="true">/</kbd><div class="search-results" id="search-results" aria-live="polite" hidden></div></div>
+<button type="button" id="theme-toggle" aria-label="Toggle colour theme"><svg class="icon moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button>
+<div class="progress" aria-hidden="true"></div></header>
+<div class="layout"><div class="shade" aria-hidden="true"></div><aside class="sidebar" id="sidebar" tabindex="-1" aria-label="Chapters">
+<div class="toc-controls"><strong>Contents</strong><button type="button" id="toc-current" title="Show current chapter"><svg class="icon locate" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM12 2v5m0 10v5M2 12h5m10 0h5M11 12h2"/></svg>Current chapter</button></div>
+<div class="toc-filter"><svg class="icon filter" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M6 12h12M9 18h6"/></svg><input id="toc-filter" type="search" aria-label="Filter chapters" autocomplete="off" placeholder="Filter chapters…"></div>
+<div class="tree-actions"><button type="button" id="toc-expand-all">Expand all</button><button type="button" id="toc-collapse-all">Collapse all</button></div>
+<p class="toc-noresults" id="toc-noresults" hidden>No chapters match.</p>
+<nav class="toc" aria-label="Table of contents"><div class="toc-preface"><a href="index.html"><svg class="icon book" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M6 9l2 .5M6 13l2 .5"/></svg> Book overview</a></div><div class="toc-group has-active" data-part="part-0"><button class="toc-toggle" type="button" aria-expanded="true" aria-controls="toc-part-0"><span class="part-name"><span class="part-index"><span class="visually-hidden">Part </span>0</span> First runs</span><span class="toc-count">2</span><svg class="icon chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ol class="toc-items" id="toc-part-0"><li><a href="ch00.html"><span>00</span> Read the first run</a></li><li><a href="ch01.html" class="active" aria-current="page"><span>01</span> The portable event contract</a></li></ol></div></nav></aside>
+<main class="main" id="reading" tabindex="-1"><div class="reading-grid"><details class="sections" open><summary>On this page <span class="section-position">9 sections</span><svg class="icon chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><nav class="outline" aria-label="On this page"><a href="#two-starts">A program can start before it is ready</a><a href="#transcript">One message per step</a><a href="#split-targets">Make the application callable</a><a href="#startup">Predict the failed startup</a><a href="#run">Build once and compare three runs</a><a href="#repair">Break the link, then repair it</a><a href="#checkpoint">Record what can safely carry forward</a><a href="#prerequisite-sessions">Prerequisite sessions</a><a href="#chapter-practice">Practice</a></nav></details><article class="article"><p class="crumbs"><a href="index.html">Book overview</a> / First runs</p><h1><span class="lesson-id">01</span> The portable event contract</h1><p class="outcome">Build a portable lifecycle transcript and distinguish readiness, a close request, and process exit.</p><p>Prerequisites: <a href="ch00.html">Read the first run</a></p><h2 id="two-starts">A program can start before it is ready</h2>
+<p>In <a href="ch00.html">Chapter 0</a>, seeing <code>Ledger: hello</code> proved that you could build the executable and start it from the shell. Imagine a later version printing that same greeting just before it fails to open a window. You would have evidence that the process ran and no evidence that the application was ready to use.</p>
+<p>This checkpoint separates the two claims. The process enters <code>main</code>, which checks what the caller asked for. It then calls <code>ui_app_main</code>, which runs a small console simulation and returns a result. Run the normal path and a forced failure from the same executable. You should be able to tell which path got as far as readiness from its terminal output alone, and then confirm that the shell received a different exit status.</p>
+<p>Use the working compiler, CMake and Ninja from the first run. Before making changes, verify that you can still reproduce the Chapter 0 greeting. Download and extract the Chapter 1 checkpoint into a separate directory. Its top level contains <code>CMakeLists.txt</code>; <code>examples/</code> holds the executable's entry point and <code>src/</code> holds the application code. Keep the earlier checkpoint available for comparison.</p>
+<h2 id="transcript">One message per step</h2>
+<p>In this chapter, an <strong>event</strong> is a report that something happened. A real desktop program waits for reports, works out who should handle each one, passes it on, and repeats until it should exit. Passing a received event to its handler is <strong>dispatch</strong>. With an empty queue the program can wait; with two pending notifications it receives and dispatches one, then comes around to handle the next. Shutdown is a reason to stop repeating. A loop that waits for events this way is an <strong>event loop</strong>.</p>
+<p>Here we have no native queue. The console adapter visits one scripted sequence by direct calls and writes one line per step. The sequence gives us vocabulary we'll carry into the native adapters:</p>
+<div class="table-wrapper" tabindex="0"><table><thead>
+<tr>
+<th>Line</th>
+<th>What the script is reporting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ready</code></td>
+<td>Startup reached the point where the application could accept work. A real adapter would have to establish that first.</td>
+</tr>
+<tr>
+<td><code>close</code></td>
+<td>A close request arrived. This script always accepts it. A later adapter can decline a request and continue dispatching.</td>
+</tr>
+<tr>
+<td><code>quit</code></td>
+<td>This run is ending. On a successful run it follows an accepted close; on startup failure it can appear without any close request.</td>
+</tr>
+</tbody>
+</table></div><p>Do not infer a window lifetime from this output. <code>close</code> does not report destruction, and <code>quit</code> can describe a run that never had a window. None of the three lines is sent by a desktop system here.</p>
+<h2 id="split-targets">Make the application callable</h2>
+<p>In Chapter 0 the translation unit that defined <code>main</code> did the entire job. Now the executable needs to call a function defined in another translation unit. The header tells both files what names they agree on.</p>
+<p>An <code>enum</code> gives names to a set of integer constants: <code>enum { OFF, ON };</code> introduces those two names. <code>typedef</code> gives a type an alias; for instance, <code>typedef int Count;</code> lets a later declaration spell the type <code>Count</code>. The two declarations below name the requested startup path and the outcome separately. The header guard uses the same <code>#ifndef</code>, <code>#define</code>, and <code>#endif</code> pattern from the <a href="ch00-objects.html">objects session</a> so the declarations are read only once per translation unit.</p>
+<div class="highlight"><pre tabindex="0"><code translate="no"><span class="cp">#ifndef FIELD_LEDGER_APP_H</span>
+<span class="cp">#define FIELD_LEDGER_APP_H</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">UI_START_NORMAL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">UI_START_FAIL</span>
+<span class="p">}</span><span class="w"> </span><span class="n">UiStartup</span><span class="p">;</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">UI_APP_OK</span><span class="p">,</span>
+<span class="w">    </span><span class="n">UI_APP_STARTUP_FAILED</span>
+<span class="p">}</span><span class="w"> </span><span class="n">UiAppStatus</span><span class="p">;</span>
+
+<span class="n">UiAppStatus</span><span class="w"> </span><span class="nf">ui_app_main</span><span class="p">(</span><span class="n">UiStartup</span><span class="w"> </span><span class="n">startup</span><span class="p">);</span>
+
+<span class="cp">#endif</span>
+</code></pre></div><p><code>UiStartup</code> describes the requested path and <code>UiAppStatus</code> names the result. The header declares <code>ui_app_main</code>; its body lives in <code>src/app.c</code>.</p>
+<p><code>ui_core</code> is a static library: the build compiles an object and puts it in an archive. When <code>ledger</code> links, that archive can supply the definition of <code>ui_app_main</code>. The <code>PUBLIC</code> include directory below serves both the library and its caller. The <code>PRIVATE</code> link dependency says the executable needs the library for its own build.</p>
+<div class="highlight"><pre tabindex="0"><code translate="no"><span class="nb">cmake_minimum_required</span><span class="p">(</span><span class="s">VERSION</span><span class="w"> </span><span class="s">3.24</span><span class="p">)</span>
+<span class="nb">project</span><span class="p">(</span><span class="s">field_ledger</span><span class="w"> </span><span class="s">LANGUAGES</span><span class="w"> </span><span class="s">C</span><span class="p">)</span>
+
+<span class="nb">add_library</span><span class="p">(</span><span class="s">ui_core</span><span class="w"> </span><span class="s">STATIC</span><span class="w"> </span><span class="s">src/app.c</span><span class="p">)</span>
+<span class="nb">target_include_directories</span><span class="p">(</span><span class="s">ui_core</span><span class="w"> </span><span class="s">PUBLIC</span><span class="w"> </span><span class="s">src</span><span class="p">)</span>
+
+<span class="nb">add_executable</span><span class="p">(</span><span class="s">ledger</span><span class="w"> </span><span class="s">examples/main.c</span><span class="p">)</span>
+<span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">ledger</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">ui_core</span><span class="p">)</span>
+
+<span class="nb">set_target_properties</span><span class="p">(</span><span class="s">ui_core</span><span class="w"> </span><span class="s">ledger</span><span class="w"> </span><span class="s">PROPERTIES</span>
+<span class="w">    </span><span class="s">C_STANDARD</span><span class="w"> </span><span class="s">17</span>
+<span class="w">    </span><span class="s">C_STANDARD_REQUIRED</span><span class="w"> </span><span class="s">YES</span>
+<span class="w">    </span><span class="s">C_EXTENSIONS</span><span class="w"> </span><span class="s">NO</span>
+<span class="p">)</span>
+</code></pre></div><p>There are now two build targets. Follow <code>src/app.c</code> into <code>ui_core</code>, then <code>ui_core</code> into <code>ledger</code>. <code>PRIVATE</code> in the last line does not make the contents of <code>src/</code> secret. The declarations we choose to put in the header form the shared interface.</p>
+<h2 id="startup">Predict the failed startup</h2>
+<p class="prediction"><strong>Predict.</strong> Suppose startup fails before the first event. Which of <code>ready</code>, <code>close</code>, and <code>quit</code> can still truthfully appear? Write the entire failed transcript before you look at the branch.</p>
+<p class="hint"><em>Hint:</em> Ask which event would need a usable application, and which line merely records that execution is ending.</p>
+<div class="highlight"><pre tabindex="0"><code translate="no"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;app.h&quot;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="n">UiAppStatus</span><span class="w"> </span><span class="nf">ui_app_main</span><span class="p">(</span><span class="n">UiStartup</span><span class="w"> </span><span class="n">startup</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">startup</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">UI_START_FAIL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">puts</span><span class="p">(</span><span class="s">&quot;startup-failed&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">puts</span><span class="p">(</span><span class="s">&quot;quit&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">UI_APP_STARTUP_FAILED</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">puts</span><span class="p">(</span><span class="s">&quot;ready&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">puts</span><span class="p">(</span><span class="s">&quot;close&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">puts</span><span class="p">(</span><span class="s">&quot;quit&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">UI_APP_OK</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div><div class="highlight output"><pre tabindex="0"><code translate="no">ready
+close
+quit</code></pre></div><p>In the success branch each <code>puts</code> finishes before the next starts. There is no background thread or event source. On failure the function writes <code>startup-failed</code> and <code>quit</code>, then returns to its caller before it can reach <code>ready</code>. A plausible but wrong version prints <code>ready</code> at the top of the function to show that it was called. That version announces readiness even when initialization cannot succeed.</p>
+<p><code>argc</code> counts the command-line arguments, including the invocation entry in our Linux shell commands. <code>argv</code> is the array of argument strings. <code>argc == 1</code> means no extra argument in those commands. In <code>argc == 2 &amp;&amp; strcmp(argv[1], &quot;--fail-startup&quot;) == 0</code>, the left comparison must be true before <code>&amp;&amp;</code> evaluates the right side, so we only read <code>argv[1]</code> when one extra argument is present. <code>strcmp</code> returns <code>0</code> for equal strings. For an unrecognized argument, the program sends help to the diagnostic stream <code>stderr</code> using <code>fputs</code>. A conditional expression <code>test ? a : b</code> selects <code>a</code> if the test is true and <code>b</code> otherwise.</p>
+<div class="highlight"><pre tabindex="0"><code translate="no"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;app.h&quot;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">argv</span><span class="p">[])</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">UiStartup</span><span class="w"> </span><span class="n">startup</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UI_START_NORMAL</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">argc</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">strcmp</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="s">&quot;--fail-startup&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">startup</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UI_START_FAIL</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">argc</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">fputs</span><span class="p">(</span><span class="s">&quot;usage: ledger [--fail-startup]</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">stderr</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">UiAppStatus</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ui_app_main</span><span class="p">(</span><span class="n">startup</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">UI_APP_OK</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div><p>The application tells the caller what happened; process entry translates that result to a shell status. Returning <code>0</code> because <code>quit</code> appeared would erase the difference between a normal close and a startup failure.</p>
+<h2 id="run">Build once and compare three runs</h2>
+<p>From the extracted Chapter 1 directory, run:</p>
+<div class="highlight"><pre tabindex="0"><code translate="no">cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build/ch01<span class="w"> </span>-G<span class="w"> </span>Ninja
+cmake<span class="w"> </span>--build<span class="w"> </span>build/ch01<span class="w"> </span>--target<span class="w"> </span>ledger
+./build/ch01/ledger
+<span class="nb">printf</span><span class="w"> </span><span class="s1">&#39;run status: %s\n&#39;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$?</span><span class="s2">&quot;</span>
+./build/ch01/ledger<span class="w"> </span>--fail-startup
+<span class="nb">printf</span><span class="w"> </span><span class="s1">&#39;run status: %s\n&#39;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$?</span><span class="s2">&quot;</span>
+./build/ch01/ledger<span class="w"> </span>--typo
+<span class="nb">printf</span><span class="w"> </span><span class="s1">&#39;run status: %s\n&#39;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$?</span><span class="s2">&quot;</span>
+</code></pre></div><div class="table-wrapper" tabindex="0"><table><thead>
+<tr>
+<th>Run</th>
+<th>Standard output</th>
+<th>Diagnostic stream</th>
+<th>Exit status on the supported desktop shells</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No arguments</td>
+<td><code>ready</code>, <code>close</code>, <code>quit</code>, one per line</td>
+<td>Empty</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>--fail-startup</code></td>
+<td><code>startup-failed</code>, <code>quit</code>, one per line</td>
+<td>Empty</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>--typo</code></td>
+<td>Empty</td>
+<td><code>usage: ledger [--fail-startup]</code></td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div><p>Record the status immediately after each run. In the last two cases, nonzero is the expected observation. If you still see <code>Ledger: hello</code>, compare the executable's path with the Chapter 1 build directory before editing any code.</p>
+<h2 id="repair">Break the link, then repair it</h2>
+<p>In an experiment copy, remove <code>target_link_libraries(ledger PRIVATE ui_core)</code> from the recipe. To isolate the link from the header lookup, temporarily add <code>target_include_directories(ledger PRIVATE src)</code> after <code>add_executable</code>. Configure into <code>build/link-drill</code> and build the <code>ledger</code> target. The compiler can see the declaration in <code>app.h</code>, but the link now has no definition to satisfy the call. Find the diagnostic that names <code>ui_app_main</code>; the exact wording depends on the toolchain.</p>
+<p>Restore the original recipe, rebuild in that same experiment directory, and repeat the forced failure. A successful new link followed by status <code>1</code> is the desired result. A failed build and a successful run of an older file are not equivalent evidence.</p>
+<h2 id="checkpoint">Record what can safely carry forward</h2>
+<p>Name the first step shared by both successful and forced-failure runs, and the first line at which they disagree. Then explain why the typo case has no <code>quit</code> line from the application. If you have the wrong output, return to <a href="#run">the three-run comparison</a> and identify exactly which executable and arguments produced it.</p>
+<p>Work through <a href="ch01-borrowed-event.html">keeping a value after dispatch</a>, <a href="ch01-provider.html">swapping event providers</a>, and <a href="ch01-startup-order.html">preparing an owner before callbacks</a> before building native windows. Each runs as a standalone C program using the workshop sources in this checkpoint.</p>
+<p>An <strong>opaque handle</strong> is an identity a caller can carry without seeing the object's fields. If a header declares only <code>struct Session;</code>, the caller can pass a <code>struct Session *</code> without knowing its layout. Visibility and lifetime are independent: the caller still needs to know whether it owns that identity or is borrowing it during a call. The first workshop isolates lifetime with a visible record; the provider workshop then hides the provider's representation at the boundary.</p>
+<p>In the provider workshop, reject one close and accept a second; verify the release happens exactly once. The next chapter moves that decision into the framework's shared window contract and prepares for the first native Wayland window.</p>
+<p>Sources: CMake's <a href="https://cmake.org/cmake/help/v3.24/command/add_library.html">library targets</a>, <a href="https://cmake.org/cmake/help/v3.24/command/target_include_directories.html">include directory scopes</a>, and <a href="https://cmake.org/cmake/help/v3.24/command/target_link_libraries.html">link dependency scopes</a>; WG14's <a href="https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf">C draft</a>, §§5.1.2.2.1, 6.2.4, 6.5.13, and 7.24.4.2 for startup, lifetime, logical AND, and string comparison.</p>
+<p><a href="checkpoints/ch01.zip">Download this checkpoint</a></p><section><h2 id="prerequisite-sessions">Prerequisite sessions</h2><ol><li><a href="ch01-borrowed-event.html">Keep a value after dispatch</a></li><li><a href="ch01-provider.html">Swap who supplies the next event</a></li><li><a href="ch01-startup-order.html">Prepare the owner before registering the callback</a></li></ol></section><p class="targets">Checkpoint targets: Linux (terminal only; no display server required)</p><section><h2 id="chapter-practice">Practice</h2><ol><li><a href="add-one-exit-status.html">Add one exit status</a> <small>(Guided)</small></li><li><a href="split-transcript-from-entry.html">Split transcript from entry</a> <small>(Intermediate)</small></li><li><a href="design-no-window-failure.html">Design the no-window failure run</a> <small>(Challenge)</small></li></ol></section><nav class="prev-next" aria-label="Previous and next chapters"><a class="prev" href="ch00.html"><span class="pn-label"><svg class="icon back" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Previous</span>00 Read the first run</a><span class="next none"><span class="pn-label">Next</span>—</span></nav>
+<footer class="site-footer">Build a Native GPU UI Framework in C · C · Linux / Windows / macOS</footer></article></div></main></div></body></html>

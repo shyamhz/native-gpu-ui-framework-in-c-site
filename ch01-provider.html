@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swap who supplies the next event — Build a Native GPU UI Framework in C</title><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/reader-scale.css">
+<script>(() => {const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+let theme; try { theme = localStorage.getItem("field-ledger-theme"); } catch {}
+document.documentElement.dataset.theme = theme === "light" || theme === "dark" ? theme : system;})();</script>
+<script src="assets/site.js" defer></script></head>
+<body data-page="ch01-provider" data-chapter="ch01">
+<a class="skip" href="#reading">Skip to content</a>
+<header class="topbar" id="top">
+<button type="button" id="sidebar-toggle" aria-controls="sidebar" aria-expanded="true" aria-label="Toggle contents sidebar" title="Toggle contents"><svg class="icon panel" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM9 4v16"/></svg></button>
+<a class="brand" href="index.html" aria-label="Build a Native GPU UI Framework in C home"><svg class="icon mark" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5M12 12v10"/></svg><span>Field Ledger</span></a>
+<nav class="quick" aria-label="Book shortcuts"><a href="index.html#curriculum">Curriculum</a><a href="lookup.html">Reference</a></nav>
+<div class="searchbox"><svg class="icon search" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6"/></svg><input id="site-search" type="search" name="query" aria-label="Search the book" aria-controls="search-results" autocomplete="off" placeholder="Search the book…">
+<kbd class="search-hint" aria-hidden="true">/</kbd><div class="search-results" id="search-results" aria-live="polite" hidden></div></div>
+<button type="button" id="theme-toggle" aria-label="Toggle colour theme"><svg class="icon moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button>
+<div class="progress" aria-hidden="true"></div></header>
+<div class="layout"><div class="shade" aria-hidden="true"></div><aside class="sidebar" id="sidebar" tabindex="-1" aria-label="Chapters">
+<div class="toc-controls"><strong>Contents</strong><button type="button" id="toc-current" title="Show current chapter"><svg class="icon locate" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM12 2v5m0 10v5M2 12h5m10 0h5M11 12h2"/></svg>Current chapter</button></div>
+<div class="toc-filter"><svg class="icon filter" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M6 12h12M9 18h6"/></svg><input id="toc-filter" type="search" aria-label="Filter chapters" autocomplete="off" placeholder="Filter chapters…"></div>
+<div class="tree-actions"><button type="button" id="toc-expand-all">Expand all</button><button type="button" id="toc-collapse-all">Collapse all</button></div>
+<p class="toc-noresults" id="toc-noresults" hidden>No chapters match.</p>
+<nav class="toc" aria-label="Table of contents"><div class="toc-preface"><a href="index.html"><svg class="icon book" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M6 9l2 .5M6 13l2 .5"/></svg> Book overview</a></div><div class="toc-group has-active" data-part="part-0"><button class="toc-toggle" type="button" aria-expanded="true" aria-controls="toc-part-0"><span class="part-name"><span class="part-index"><span class="visually-hidden">Part </span>0</span> First runs</span><span class="toc-count">2</span><svg class="icon chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ol class="toc-items" id="toc-part-0"><li><a href="ch00.html"><span>00</span> Read the first run</a></li><li><a href="ch01.html" class="active" aria-current="page"><span>01</span> The portable event contract</a></li></ol></div></nav></aside>
+<main class="main" id="reading" tabindex="-1"><div class="reading-grid"><details class="sections" open><summary>On this page <span class="section-position">3 sections</span><svg class="icon chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><nav class="outline" aria-label="On this page"><a href="#providers">Two providers, one caller</a><a href="#envelope">Decide when the receiver may read</a><a href="#practice">Give a second request a chance</a></nav></details><article class="article"><p class="crumbs"><a href="index.html">Book overview</a></p><h1>Swap who supplies the next event</h1><p class="outcome">Run the same dispatch loop with two providers and reject a malformed event before dispatch.</p><p>Prerequisites: <a href="ch01-borrowed-event.html">Keep a value after dispatch</a></p><h2 id="providers">Two providers, one caller</h2>
+<p>In <a href="ch01-borrowed-event.html">the borrowed-event workshop</a>, the supplied function received a notification. This time the outside function supplies one. The caller needs to know the signature, the possible return values, and when the event is valid. It doesn't need to know how the function obtained the event.</p>
+<p><code>Poll</code> names a function pointer. A <strong>function table</strong> is a structure whose fields are function pointers for named operations. <code>EventOps</code> has just one operation, <code>poll</code>. The expression <code>ops-&gt;poll(provider, &amp;event)</code> calls whichever function occupies that field. Both providers have the same signature, so the caller doesn't change when you replace one with the other. Their behavior still has to obey the same contract.</p>
+<p>The declaration <code>typedef struct Provider Provider;</code> introduces the name without revealing any fields. Between that line and the complete definition, <code>Provider *</code> is legal but <code>provider-&gt;step</code> isn't. This is the mechanism for an <strong>opaque handle</strong>: place the incomplete declaration in the consumer's header and the layout in the provider's source file. Here both halves stay in one file so you can see where the boundary would go. The handle identifies a provider; the function table says which operations to use on it.</p>
+<h2 id="envelope">Decide when the receiver may read</h2>
+<p>The receiver gives the provider an address where it can write one event. The provider only writes it if it reports <code>PACKET</code>; after <code>IDLE</code> or <code>DONE</code>, the receiver doesn't read it. The status describes the poll attempt. Inside the event, <code>kind</code> is the <strong>tag</strong>: it identifies how to interpret the rest of the event. <code>size</code> describes the number of payload bytes. Neither <code>READY</code> nor <code>CLOSE_REQUEST</code> takes a payload here, so both require zero. This early version doesn't store any payload bytes; the size check exists to make the contract observable.</p>
+<p>In <code>*event = (Event){READY, 0}</code>, <code>(Event){READY, 0}</code> creates a value with those two fields, and <code>*event</code> names the caller's writable slot. The assignment copies the whole value there before returning <code>PACKET</code>. No address of a temporary event is retained.</p>
+<p>The fixture sends two close requests. The receiver opens its simulated window on <code>READY</code>. On the first request it records a veto and goes back to polling with the window still open. On the second it accepts, marks the window closed, records one release, and returns. Provider exhaustion (<code>DONE</code>) before acceptance is a failed test, even if a request arrived.</p>
+<p class="prediction"><strong>Predict.</strong> The second provider returns <code>PACKET</code> and labels its event <code>READY</code>, but advertises one byte where the contract requires zero. Will the loop report <code>ready</code>?</p>
+<p class="hint"><em>Hint:</em> Follow the return from <code>ops-&gt;poll</code>: the first condition in the <code>PACKET</code> branch runs before the kind-specific handler.</p>
+<div class="highlight"><pre tabindex="0"><code translate="no"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">Provider</span><span class="w"> </span><span class="n">Provider</span><span class="p">;</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">IDLE</span><span class="p">,</span><span class="w"> </span><span class="n">PACKET</span><span class="p">,</span><span class="w"> </span><span class="n">DONE</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="n">PollResult</span><span class="p">;</span>
+<span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">READY</span><span class="p">,</span><span class="w"> </span><span class="n">CLOSE_REQUEST</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="n">EventKind</span><span class="p">;</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">EventKind</span><span class="w"> </span><span class="n">kind</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">size</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">Event</span><span class="p">;</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="n">PollResult</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">Poll</span><span class="p">)(</span><span class="n">Provider</span><span class="w"> </span><span class="o">*</span><span class="n">provider</span><span class="p">,</span><span class="w"> </span><span class="n">Event</span><span class="w"> </span><span class="o">*</span><span class="n">event</span><span class="p">);</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Poll</span><span class="w"> </span><span class="n">poll</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">EventOps</span><span class="p">;</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">Provider</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">step</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">static</span><span class="w"> </span><span class="n">PollResult</span><span class="w"> </span><span class="nf">poll_fixture</span><span class="p">(</span><span class="n">Provider</span><span class="w"> </span><span class="o">*</span><span class="n">provider</span><span class="p">,</span><span class="w"> </span><span class="n">Event</span><span class="w"> </span><span class="o">*</span><span class="n">event</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">provider</span><span class="o">-&gt;</span><span class="n">step</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">0</span><span class="p">:</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">IDLE</span><span class="p">;</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span>
+<span class="w">        </span><span class="o">*</span><span class="n">event</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Event</span><span class="p">){</span><span class="n">READY</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">};</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">PACKET</span><span class="p">;</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">2</span><span class="p">:</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">3</span><span class="p">:</span>
+<span class="w">        </span><span class="o">*</span><span class="n">event</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Event</span><span class="p">){</span><span class="n">CLOSE_REQUEST</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">};</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">PACKET</span><span class="p">;</span>
+<span class="w">    </span><span class="k">default</span><span class="o">:</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">DONE</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="n">PollResult</span><span class="w"> </span><span class="nf">poll_bad_fixture</span><span class="p">(</span><span class="n">Provider</span><span class="w"> </span><span class="o">*</span><span class="n">provider</span><span class="p">,</span><span class="w"> </span><span class="n">Event</span><span class="w"> </span><span class="o">*</span><span class="n">event</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="o">*</span><span class="n">event</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Event</span><span class="p">){</span><span class="n">READY</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">};</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">provider</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">PACKET</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">pump</span><span class="p">(</span><span class="n">Provider</span><span class="w"> </span><span class="o">*</span><span class="n">provider</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">EventOps</span><span class="w"> </span><span class="o">*</span><span class="n">ops</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">vetoed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">window_open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(;;)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Event</span><span class="w"> </span><span class="n">event</span><span class="p">;</span>
+<span class="w">        </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">ops</span><span class="o">-&gt;</span><span class="n">poll</span><span class="p">(</span><span class="n">provider</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">event</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">IDLE</span><span class="p">:</span>
+<span class="w">            </span><span class="n">puts</span><span class="p">(</span><span class="s">&quot;idle&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">PACKET</span><span class="p">:</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">event</span><span class="p">.</span><span class="n">size</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">puts</span><span class="p">(</span><span class="s">&quot;invalid event size&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">event</span><span class="p">.</span><span class="n">kind</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="no">READY</span><span class="p">:</span>
+<span class="w">                </span><span class="n">window_open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">                </span><span class="n">puts</span><span class="p">(</span><span class="s">&quot;ready&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="k">break</span><span class="p">;</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="no">CLOSE_REQUEST</span><span class="p">:</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">window_open</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">puts</span><span class="p">(</span><span class="s">&quot;close without a window&quot;</span><span class="p">);</span>
+<span class="w">                    </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">vetoed</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">vetoed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">                    </span><span class="n">puts</span><span class="p">(</span><span class="s">&quot;close vetoed; window still open&quot;</span><span class="p">);</span>
+<span class="w">                    </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="n">puts</span><span class="p">(</span><span class="s">&quot;close accepted&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="n">window_open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">                </span><span class="n">puts</span><span class="p">(</span><span class="s">&quot;release window&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="n">puts</span><span class="p">(</span><span class="s">&quot;quit&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">            </span><span class="k">default</span><span class="o">:</span>
+<span class="w">                </span><span class="n">puts</span><span class="p">(</span><span class="s">&quot;invalid event kind&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">DONE</span><span class="p">:</span>
+<span class="w">            </span><span class="n">puts</span><span class="p">(</span><span class="s">&quot;provider ended before an accepted close&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Provider</span><span class="w"> </span><span class="n">provider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">EventOps</span><span class="w"> </span><span class="n">normal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">poll_fixture</span><span class="p">};</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">EventOps</span><span class="w"> </span><span class="n">malformed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">poll_bad_fixture</span><span class="p">};</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pump</span><span class="p">(</span><span class="o">&amp;</span><span class="n">provider</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">normal</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">pump</span><span class="p">(</span><span class="o">&amp;</span><span class="n">provider</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">malformed</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div><div class="highlight output"><pre tabindex="0"><code translate="no">idle
+ready
+close vetoed; window still open
+close accepted
+release window
+quit
+invalid event size</code></pre></div><p>From the checkpoint directory:</p>
+<div class="highlight"><pre tabindex="0"><code translate="no">cc<span class="w"> </span>-std<span class="o">=</span>c17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>-Wpedantic<span class="w"> </span>-o<span class="w"> </span>event-provider<span class="w"> </span>workshops/event-provider.c
+./event-provider
+<span class="nb">printf</span><span class="w"> </span><span class="s1">&#39;run status: %s\n&#39;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$?</span><span class="s2">&quot;</span>
+</code></pre></div><p><code>for (;;)</code> repeats until a branch returns from <code>pump</code>. The test fixture never waits. Continually polling an empty nonblocking source can waste CPU; a real source needs a way to wait for work.</p>
+<p>The malformed run returns from <code>pump</code> before it can report <code>ready</code>. The outer test returns zero because this rejection is what it intended to observe. In the normal run, the release follows the decision to accept, not the arrival of a request.</p>
+<h2 id="practice">Give a second request a chance</h2>
+<p>First change <code>poll_bad_fixture</code> to advertise zero bytes and return <code>(EventKind)99</code> as the tag. It should now produce <code>invalid event kind</code> and still return a successful test status. If it prints <code>invalid event size</code>, inspect which event initializer was changed.</p>
+<p>Then restore that provider. In the normal provider, remove <code>case 3</code> so it exhausts its queue after the first request. Predict the status and count the release lines. Expect status <code>1</code> with no release in this fixture: the deliberately truncated input never supplied an accepted close. Restore the second request, rerun twice, and count exactly one <code>release window</code> per run. For an independent variation, make the receiver veto two requests and extend the fixture to send three. If adding a request changes the release count, trace the branch that changes <code>window_open</code>.</p>
+<p>The console checkpoint deliberately keeps the direct call sequence. Carry the status-before-event check and the distinction between a close request and an actual stop into the native adapter.</p>
+<p><a href="ch01.html">Back to chapter</a></p>
+<footer class="site-footer">Build a Native GPU UI Framework in C · C · Linux / Windows / macOS</footer></article></div></main></div></body></html>
