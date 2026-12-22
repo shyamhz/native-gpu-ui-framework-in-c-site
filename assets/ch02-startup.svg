@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="350" viewBox="0 0 640 350" role="img" aria-labelledby="title desc">
+  <title id="title">The first Wayland configure exchange</title>
+  <desc id="desc">Client sends an empty commit, server sends configure number 42, client acknowledges 42 and only then attaches and commits content.</desc>
+  <rect x="2" y="2" width="636" height="346" rx="12" fill="#f7f0e5" stroke="#887364" stroke-width="2"/>
+  <g fill="#322537" font-family="system-ui,sans-serif" font-size="24" text-anchor="middle">
+    <text x="110" y="43">Client</text><text x="530" y="43">Compositor</text>
+  </g>
+  <path d="M110 54v272m420-272v272" stroke="#887364" stroke-width="2" stroke-dasharray="5 5"/>
+  <g fill="none" stroke="#734c18" stroke-width="3">
+    <path d="M118 106h402m-10-7 10 7-10 7M522 158H120m10-7-10 7 10 7M118 210h402m-10-7 10 7-10 7M118 262h402m-10-7 10 7-10 7M118 314h402m-10-7 10 7-10 7"/>
+  </g>
+  <g fill="#322537" font-family="system-ui,sans-serif" font-size="21" text-anchor="middle">
+    <text x="320" y="95">Empty commit</text><text x="320" y="147">Configure 42</text>
+    <text x="320" y="199">Acknowledge 42</text><text x="320" y="251">Attach buffer</text><text x="320" y="303">Commit: server may read</text>
+  </g>
+</svg>

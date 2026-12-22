@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="325" viewBox="0 0 640 325" role="img" aria-labelledby="title desc">
+  <title id="title">Padded pixel rows and a buffer's in-flight interval</title>
+  <desc id="desc">Each illustrated row ends in padding. After submission the compositor may read the buffer. A frame cue may arrive before release, but only release permits writing again.</desc>
+  <rect x="2" y="2" width="636" height="321" rx="12" fill="#f7f0e5" stroke="#887364" stroke-width="2"/>
+  <g fill="#e9dcc8" stroke="#887364" stroke-width="2"><rect x="65" y="57" width="430" height="38"/><rect x="65" y="95" width="430" height="38"/></g>
+  <g fill="#ceac74" stroke="#887364" stroke-width="2"><rect x="495" y="57" width="80" height="38"/><rect x="495" y="95" width="80" height="38"/></g>
+  <path d="M65 175h510m-10-7 10 7-10 7M88 242h460m-10-7 10 7-10 7M108 231v22m210-22v22m210-22v22" fill="none" stroke="#734c18" stroke-width="3"/>
+  <g fill="#322537" font-family="system-ui,sans-serif" text-anchor="middle" font-size="20">
+    <text x="280" y="43">Visible pixels</text><text x="535" y="43">Padding</text>
+    <text x="320" y="162">One stride</text><text x="320" y="219">Example order: do not overwrite in flight</text>
+    <text x="108" y="280">Submit</text><text x="318" y="280">Frame cue</text><text x="528" y="280">Release</text>
+    <text x="528" y="306">May write</text>
+  </g>
+</svg>

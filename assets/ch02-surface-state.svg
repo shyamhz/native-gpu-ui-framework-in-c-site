@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="235" viewBox="0 0 640 235" role="img" aria-labelledby="title desc">
+  <title id="title">Attachment changes pending state before a commit</title>
+  <desc id="desc">Attaching buffer B updates what is pending. Committing makes B part of the submitted state; it does not prove presentation.</desc>
+  <rect x="2" y="2" width="636" height="231" rx="12" fill="#f7f0e5" stroke="#887364" stroke-width="2"/>
+  <g fill="#e9dcc8" stroke="#887364" stroke-width="2"><rect x="24" y="62" width="200" height="93" rx="6"/><rect x="416" y="62" width="200" height="93" rx="6"/></g>
+  <path d="M242 109h156m-10-7 10 7-10 7" fill="none" stroke="#734c18" stroke-width="3"/>
+  <g fill="#322537" font-family="system-ui,sans-serif" text-anchor="middle" font-size="21">
+    <text x="124" y="100">Pending</text><text x="124" y="129">Buffer B attached</text>
+    <text x="320" y="92">Commit</text>
+    <text x="516" y="100">Submitted</text><text x="516" y="129">Buffer B offered</text>
+    <text x="320" y="198">Submission does not prove display.</text>
+  </g>
+</svg>
