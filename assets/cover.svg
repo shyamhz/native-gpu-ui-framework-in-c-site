@@ -1,7 +1,22 @@
 <svg viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg" class="processor" aria-hidden="true">
+  <style>
+    [data-theme="dark"] .processor {
+      --crt-disc: #30284f;
+      --crt-grain: #a294d1;
+      --crt-ground: #74628c;
+      --crt-outline: #251c3c;
+      --crt-shell: #b0a5cc;
+      --crt-side: #625479;
+      --crt-base: #77688e;
+      --crt-bezel: #736488;
+      --crt-detail: #493b60;
+      --crt-glass: #17132c;
+      --crt-glint: #e3d9fc;
+    }
+  </style>
   <defs>
     <pattern id="plate-grain" width="5" height="5" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r=".65" fill="#492637" opacity=".42"/>
+      <circle cx="1" cy="1" r=".65" fill="var(--crt-grain, #492637)" opacity=".42"/>
     </pattern>
     <pattern id="plate-scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
       <path d="M0 3.5h4" stroke="#110c22" opacity=".28"/>
@@ -12,24 +27,24 @@
   </defs>
 
   <!-- The press-printed disc makes a quiet backdrop for the terminal silhouette. -->
-  <circle cx="252" cy="196" r="175" fill="#cd6b53"/>
+  <circle cx="252" cy="196" r="175" fill="var(--crt-disc, #cd6b53)"/>
   <circle cx="252" cy="196" r="175" fill="url(#plate-grain)"/>
-  <path d="M31 363h439m-414 10h388m-347 10h308" stroke="#9f665f" opacity=".55"/>
+  <path d="M31 363h439m-414 10h388m-347 10h308" stroke="var(--crt-ground, #9f665f)" opacity=".55"/>
   <ellipse cx="256" cy="363" rx="174" ry="17" fill="#321b2b" opacity=".24"/>
 
   <!-- Cabinet planes, then the inset phosphor face. -->
-  <g stroke="#331f30" stroke-width="2.5" stroke-linejoin="round">
-    <path d="M96 78l49-31h228q19 0 29 13l27 32-328 18Z" fill="#f1cc9c"/>
-    <path d="M389 79l30-5q13 8 13 28v177q0 15-13 24l-31 20Z" fill="#885654"/>
+  <g stroke="var(--crt-outline, #331f30)" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M96 78l49-31h228q19 0 29 13l27 32-328 18Z" fill="var(--crt-shell, #f1cc9c)"/>
+    <path d="M389 79l30-5q13 8 13 28v177q0 15-13 24l-31 20Z" fill="var(--crt-side, #885654)"/>
     <path d="M397 110l35-17v184q0 15-12 23l-26 18Z" fill="url(#plate-grain)" stroke="none"/>
-    <path d="M177 320h136l16 36-17 13H160l-10-11Z" fill="#af755e"/>
-    <path d="M159 350h155l15 6-17 13H160l-10-11Z" fill="#f1cc9c"/>
-    <rect x="83" y="73" width="309" height="255" rx="26" fill="#f1cc9c"/>
-    <rect x="97" y="85" width="293" height="200" rx="33" fill="#a9675d"/>
-    <rect x="104" y="89" width="277" height="190" rx="31" fill="#432638"/>
-    <rect x="111" y="94" width="264" height="177" rx="28" fill="#271d36"/>
+    <path d="M177 320h136l16 36-17 13H160l-10-11Z" fill="var(--crt-base, #af755e)"/>
+    <path d="M159 350h155l15 6-17 13H160l-10-11Z" fill="var(--crt-shell, #f1cc9c)"/>
+    <rect x="83" y="73" width="309" height="255" rx="26" fill="var(--crt-shell, #f1cc9c)"/>
+    <rect x="97" y="85" width="293" height="200" rx="33" fill="var(--crt-bezel, #a9675d)"/>
+    <rect x="104" y="89" width="277" height="190" rx="31" fill="var(--crt-detail, #432638)"/>
+    <rect x="111" y="94" width="264" height="177" rx="28" fill="var(--crt-glass, #271d36)"/>
   </g>
-  <path d="M101 165v-46q0-36 37-36h183M101 299q0 16 21 16h140" stroke="#fff0ce" stroke-width="2" fill="none" opacity=".85"/>
+  <path d="M101 165v-46q0-36 37-36h183M101 299q0 16 21 16h140" stroke="var(--crt-glint, #fff0ce)" stroke-width="2" fill="none" opacity=".85"/>
   <path d="M163 59h142m13 0h34M411 141l14-7m-14 17 14-7m-14 17 14-7m-14 17 14-7m-14 17 14-7m-14 17 14-7m-14 17 14-7" stroke="#623b45" stroke-width="2" stroke-linecap="round"/>
 
   <g clip-path="url(#plate-glass)">
