@@ -26,7 +26,7 @@ document.documentElement.dataset.theme = theme === "light" || theme === "dark" ?
 <ol>
 <li>The code that manages the window tells the app, “The user clicked Close.” This is a <strong>user request</strong>. The window code delivers it by calling a function the app gave it. That function is a <strong>client callback</strong>.</li>
 <li>The app decides. It can say “keep it open,” which is a <strong>veto</strong>. Or it can give <strong>approval</strong> to close. When it keeps the window open, nothing is freed.</li>
-<li>If the app approves, it calls the window code to close the window. This call goes the other way. The book calls it a <strong>provider operation</strong>. The window code, or <strong>provider</strong>, cleans up what it created.</li>
+<li>If the app approves, the window code, or <strong>provider</strong>, closes the window and cleans up what it created. In some designs the app calls a separate close function. A call from the app to the window code is a <strong>provider operation</strong>. In this chapter's example, the app just returns its answer, and the window code takes it from there.</li>
 </ol>
 <p>Those rules are the <strong>contract</strong>: the app decides, and the window code carries out the close. The app is <strong>ready</strong> once it has finished starting up and can handle requests.</p>
 <p>Now suppose the connection to the desktop breaks while the app is still asking about your edits. The app can't keep the window working by saying no. This is a <strong>terminal failure</strong>: the connection is gone for this run. The window code cleans up what it still holds. It does not wait for permission to close.</p>
