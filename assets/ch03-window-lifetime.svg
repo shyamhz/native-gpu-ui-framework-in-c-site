@@ -8,27 +8,27 @@
   </defs>
   <rect x="1" y="1" width="558" height="423" rx="15" fill="#f6eef9" stroke="#a68eb0"/>
   <g fill="#fffafd" stroke="#a68eb0">
-    <rect x="80" y="30" width="400" height="62" rx="7"/>
-    <rect x="80" y="143" width="400" height="82" rx="7"/>
-    <rect x="80" y="298" width="400" height="91" rx="7"/>
+    <rect x="50" y="30" width="460" height="62" rx="7"/>
+    <rect x="50" y="144" width="460" height="88" rx="7"/>
+    <rect x="50" y="304" width="460" height="88" rx="7"/>
   </g>
   <g font-family="sans-serif" fill="#2d1e38" text-anchor="middle">
     <g font-size="23" font-weight="bold">
       <text x="280" y="68">Compositor</text>
-      <text x="280" y="176">Wayland provider</text>
-      <text x="280" y="335">App</text>
+      <text x="280" y="181">Wayland provider</text>
+      <text x="280" y="341">App</text>
     </g>
     <g font-size="18">
-      <text x="280" y="203">Owns native objects and buffer storage</text>
-      <text x="280" y="364">Chooses whether to keep the window open</text>
-      <text x="298" y="125" text-anchor="start">close request</text>
-      <text x="145" y="266">window 1</text>
-      <text x="427" y="266">veto or accept</text>
+      <text x="280" y="209">Owns native objects and buffers</text>
+      <text x="280" y="369">Decides whether to keep it open</text>
+      <text x="296" y="124" text-anchor="start">close request</text>
+      <text x="212" y="274" text-anchor="end">window 1</text>
+      <text x="348" y="274" text-anchor="start">veto or accept</text>
     </g>
   </g>
   <g stroke="#62487a" stroke-width="2" marker-end="url(#arrow)">
     <path d="M280 92V139"/>
-    <path d="M228 225V293"/>
-    <path d="M337 298V230"/>
+    <path d="M228 232V299"/>
+    <path d="M332 304V237"/>
   </g>
 </svg>
