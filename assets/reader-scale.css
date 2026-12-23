@@ -8,6 +8,11 @@
   scroll-padding-block: 8px;
 }
 
+/* Keep each screen-reader-only part label inside the sidebar's scroll area. */
+.toc-reading-sequence .part-index {
+  position: relative;
+}
+
 .toc-sequence-label {
   margin: 12px 7px 0;
   color: var(--sidebar-fg);
