@@ -1,65 +1,53 @@
-<svg viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg" class="processor" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round">
+<svg viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg" class="processor" aria-hidden="true">
   <defs>
-    <pattern id="cover-dots" width="12" height="12" patternUnits="userSpaceOnUse">
-      <circle cx="6" cy="6" r=".85" fill="currentColor" stroke="none"/>
+    <pattern id="cover-grid" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="1" fill="currentColor"/>
     </pattern>
-    <marker id="cover-arrow" markerWidth="7" markerHeight="8" refX="6" refY="4" orient="auto">
-      <path d="m1 1 5 3-5 3" stroke="context-stroke" fill="none"/>
-    </marker>
+    <pattern id="cover-pixels" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 8V0h8" stroke="currentColor" stroke-opacity=".15" fill="none"/>
+    </pattern>
+    <path id="cover-moth-wing" d="M282 205h-9v-9h-9v-9h-9v-9h-18v-9h-27v9h-9v18h9v9h9v9h18v9h18v9h-9v9h-9v18h9v9h18v-9h9v-9h9Z"/>
+    <path id="cover-wing-mark" d="M219 187h18v9h18v9h-18v-9h-18Zm27 54h18v9h-18Z"/>
   </defs>
-  <rect x="10" y="10" width="480" height="400" fill="url(#cover-dots)" stroke="none" opacity=".22"/>
-  <path d="M18 30h16m-8-8v16m440-8h16m-8-8v16M18 390h16m-8-8v16m440-8h16m-8-8v16" stroke="var(--trace, currentColor)"/>
 
-  <g stroke-width="1.4" fill="var(--plate)">
-    <rect x="42" y="28" width="94" height="36" rx="4"/>
-    <rect x="149" y="28" width="94" height="36" rx="4"/>
-    <rect x="257" y="28" width="94" height="36" rx="4"/>
-    <rect x="364" y="28" width="94" height="36" rx="4"/>
-    <path d="M89 64v20h322V64m-215 0v20m108-20v20" fill="none"/>
-    <rect x="82" y="101" width="336" height="96" rx="5"/>
-    <path d="M82 134h336" fill="none"/>
-    <rect x="82" y="225" width="336" height="47" rx="5"/>
-    <rect x="123" y="302" width="254" height="94" rx="5"/>
-    <path d="M123 331h254m-175 0v65" fill="none"/>
+  <rect x="16" y="24" width="468" height="372" fill="url(#cover-grid)" opacity=".23"/>
+  <path d="M16 46V24h22m424 0h22v22M16 374v22h22m424 0h22v-22" fill="none" stroke="var(--border-strong, #9b6970)"/>
+
+  <!-- A source editor behind the specimen window. -->
+  <rect x="47" y="63" width="329" height="237" rx="10" fill="currentColor" opacity=".08" transform="translate(6 8)"/>
+  <g stroke="var(--border-strong, #9b6970)" fill="var(--panel, #fffcfa)">
+    <rect x="47" y="63" width="329" height="237" rx="10"/>
+    <path d="M47 95h329"/>
   </g>
-
-  <g stroke-width="1.4" marker-end="url(#cover-arrow)">
-    <path d="M250 84v15"/>
-    <path d="M250 197v26"/>
-    <path d="M250 272v28"/>
+  <g fill="var(--trace, #9b3c50)">
+    <circle cx="65" cy="79" r="3"/>
+    <circle cx="77" cy="79" r="3" opacity=".6"/>
+    <circle cx="89" cy="79" r="3" opacity=".35"/>
   </g>
-  <circle cx="250" cy="84" r="3.5" fill="#efb535"/>
-
-  <g fill="currentColor" stroke="none" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="16" font-weight="600">
-    <text x="89" y="52">Wayland</text>
-    <text x="196" y="52">X11</text>
-    <text x="304" y="52">Win32</text>
-    <text x="411" y="52">AppKit</text>
-    <text x="250" y="123">Shared C framework</text>
-    <text x="250" y="255">wgpu-native + WGSL</text>
-    <text x="250" y="323">Field Ledger</text>
+  <g stroke="var(--trace, #9b3c50)" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M66 119h33m9 0h44M77 133h50m-50 14h34m-34 14h23m-34 14h11m0 25h22" opacity=".54"/>
+    <path d="M77 214h28m-28 14h17m-28 14h9m-9 25h30" opacity=".28"/>
   </g>
 
-  <g stroke-width="1.15" fill="var(--plate)">
-    <rect x="96" y="147" width="72" height="32" rx="3"/>
-    <rect x="174" y="147" width="72" height="32" rx="3"/>
-    <rect x="252" y="147" width="72" height="32" rx="3"/>
-    <rect x="330" y="147" width="74" height="32" rx="3"/>
+  <rect x="119" y="114" width="329" height="233" rx="10" fill="currentColor" opacity=".10" transform="translate(6 9)"/>
+  <g stroke="var(--border-strong, #9b6970)" fill="var(--panel, #fffcfa)">
+    <rect x="119" y="114" width="329" height="233" rx="10"/>
+    <path d="M119 146h329"/>
   </g>
-  <g fill="currentColor" stroke="none" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="15">
-    <text x="132" y="168">Events</text>
-    <text x="210" y="168">State</text>
-    <text x="288" y="168">Layout</text>
-    <text x="367" y="168">Text</text>
-  </g>
+  <circle cx="137" cy="130" r="3" fill="var(--trace, #9b3c50)"/>
+  <path d="M149 130h45m213-4h8v8h-8zm17 0 8 8m0-8-8 8" stroke="var(--trace, #9b3c50)" fill="none" opacity=".65"/>
 
-  <g stroke-width="1.2">
-    <rect x="136" y="342" width="53" height="12" rx="2" fill="#efb535"/>
-    <path d="M140 363h38m-38 8h33m-33 8h35M242 345h115m-115 8h87"/>
-    <rect x="217" y="342" width="16" height="14" rx="1"/>
-    <path d="m219 353 5-6 6 6m-13 12h16v17h-16zm25 3h98m-98 9h64"/>
-    <circle cx="137" cy="317" r="2"/>
-    <circle cx="144" cy="317" r="2"/>
-    <circle cx="151" cy="317" r="2"/>
+  <rect x="133" y="158" width="301" height="160" rx="5" fill="url(#cover-pixels)" stroke="var(--border-strong, #9b6970)"/>
+  <ellipse cx="285" cy="220" rx="105" ry="60" fill="#efb535" opacity=".25"/>
+  <g fill="#efb535" stroke="var(--trace, #9b3c50)" stroke-width="1.4" stroke-linejoin="round">
+    <use href="#cover-moth-wing"/>
+    <use href="#cover-moth-wing" transform="translate(570) scale(-1 1)"/>
   </g>
+  <g fill="var(--trace, #9b3c50)">
+    <use href="#cover-wing-mark"/>
+    <use href="#cover-wing-mark" transform="translate(570) scale(-1 1)"/>
+    <path d="M282 205h-6v-8h-8v-8h-8v-5h11v9h9v8h10v-8h9v-9h11v5h-8v8h-8v8h-6v39h-6Z"/>
+    <path d="M173 189h8v8h-8zm216 76h7v7h-7zm-9-81h5v5h-5zm-198 89h5v5h-5z" opacity=".65"/>
+  </g>
+  <path d="M207 296h61m11 0h37m14 0h33m-190 34h46m9 0h22m128 0h40" fill="none" stroke="var(--trace, #9b3c50)" stroke-linecap="round" stroke-width="3" opacity=".44"/>
 </svg>
