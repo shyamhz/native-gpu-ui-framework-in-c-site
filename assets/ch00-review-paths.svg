@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="236" viewBox="0 0 640 236" role="img" aria-labelledby="title desc">
+  <title id="title">Two starting folders reach the same destination</title>
+  <desc id="desc">Desk and shelf are children of ledger-study. Notes is a child of desk. From desk use notes. From shelf use dot dot slash desk slash notes.</desc>
+  <rect width="640" height="236" rx="12" fill="#f5efe4"/>
+  <g fill="none" stroke="#6b6253" stroke-width="2">
+    <path d="M320 57v19H176v20M320 76h144v20M176 134v39"/>
+  </g>
+  <g fill="#fffaf3" stroke="#786d5c" stroke-width="2">
+    <rect x="247" y="20" width="146" height="37" rx="6"/>
+    <rect x="113" y="96" width="126" height="38" rx="6"/>
+    <rect x="401" y="96" width="126" height="38" rx="6"/>
+    <rect x="113" y="173" width="126" height="38" rx="6" stroke="#89412f" stroke-width="3"/>
+  </g>
+  <g fill="#27231d" font-family="monospace" font-size="17" text-anchor="middle">
+    <text x="320" y="44">ledger-study/</text>
+    <text x="176" y="120">desk/</text>
+    <text x="464" y="120">shelf/</text>
+    <text x="176" y="198">notes/</text>
+  </g>
+  <g fill="#6c3426" font-family="monospace" font-size="15">
+    <text x="263" y="153">From desk: notes</text>
+    <text x="263" y="179">From shelf: ../desk/notes</text>
+  </g>
+</svg>
